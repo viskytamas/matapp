@@ -1,0 +1,36 @@
+# Matapp
+
+A math quiz app for kids. React + TypeScript + Vite + Tailwind, Supabase (auth + DB), deployed to Hostinger via GitHub Actions (FTP).
+
+## Local development
+
+```bash
+nvm use            # Node 22
+# Needs pnpm >= 9.7 (it auto-switches to the version pinned in package.json).
+# No pnpm yet? Run `corepack enable` once instead.
+pnpm install
+cp .env.example .env.local   # fill in Supabase values (later step)
+pnpm dev
+```
+
+Package manager: **pnpm** (don't use npm/yarn here).
+
+Scripts (`pnpm <script>`): `dev`, `build`, `preview`, `lint` (oxlint), `typecheck`.
+
+## Deployment
+
+Every push to `main` runs lint + build, then uploads `dist/` to Hostinger over FTPS.
+Pull requests run lint + build only.
+
+Required GitHub repository secrets:
+
+| Secret | Example |
+| --- | --- |
+| `FTP_SERVER` | `ftp.yourdomain.com` or the server IP from hPanel |
+| `FTP_USERNAME` | FTP account user from hPanel |
+| `FTP_PASSWORD` | FTP account password |
+| `FTP_SERVER_DIR` | `/public_html/` (must end with `/`) |
+| `VITE_SUPABASE_URL` | added in the Supabase step |
+| `VITE_SUPABASE_ANON_KEY` | added in the Supabase step |
+
+`public/.htaccess` makes client-side routes (e.g. `/profile`) work on page refresh.
