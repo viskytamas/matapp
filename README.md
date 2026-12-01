@@ -29,7 +29,7 @@ Required GitHub repository secrets:
 | `FTP_SERVER` | `ftp.yourdomain.com` or the server IP from hPanel |
 | `FTP_USERNAME` | FTP account user from hPanel |
 | `FTP_PASSWORD` | FTP account password |
-| `FTP_SERVER_DIR` | `/public_html/matapp/` (must end with `/`) |
+| `FTP_SERVER_DIR` | `/domains/tzkvar.site/public_html/matapp/` (must end with `/`; FTP root is the Hostinger home folder) |
 | `VITE_SUPABASE_URL` | added in the Supabase step |
 | `VITE_SUPABASE_ANON_KEY` | added in the Supabase step |
 

@@ -51,13 +51,23 @@ jobs:
           name: dist
           path: dist
 
+      # Hostinger's FTPS occasionally resets the data connection (ECONNRESET).
+      # If the first attempt fails, a second attempt runs automatically.
       - name: Upload via FTP
+        id: ftp1
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
+        with: &ftp
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          timeout: 120000
           dangerous-clean-slate: false
+
+      - name: Upload via FTP (retry)
+        if: steps.ftp1.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with: *ftp
