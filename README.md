@@ -2,6 +2,7 @@
 
 A math quiz app for kids. React + TypeScript + Vite + Tailwind, Supabase (auth + DB), deployed to Hostinger via GitHub Actions (FTP).
 
+
 ## Local development
 
 ```bash
