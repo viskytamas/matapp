@@ -45,17 +45,21 @@ Use `import.meta.env.BASE_URL` for any absolute app URL (e.g. Supabase auth redi
 - Commit messages: short imperative summary line.
 
 ## Current status
-Done: scaffold, Tailwind, router + layout + Home/404 pages, pnpm, subfolder deploy, CI/CD green, site live.
+Done: scaffold, Tailwind, router + layout + Home/404 pages, pnpm, subfolder deploy, CI/CD green, site live,
+Supabase project + profiles migration + username auth UI.
 
-## Next step: Supabase
-1. Tamás creates a Supabase project (EU region) and provides Project URL + anon key.
-2. Migration (`supabase/migrations/…sql`): `profiles` table (id = auth.users.id, display_name, avatar, total_points, timestamps),
-   RLS so users read/update only their own row, trigger to auto-create profile on signup.
-3. Supabase client (`src/lib/supabase.ts`), auth context/hook, Login/Signup pages, protected routes, Profile page.
-4. Tamás sets Supabase Auth Site URL / redirect URLs to `https://tzkvar.site/matapp/` and `http://localhost:5173/matapp/`, adds the two GitHub secrets.
-
-Open decision (ask Tamás before coding auth): how kids sign in –
-email+password (parent's email) vs username+password (synthetic email workaround) vs magic link / Google.
+## Supabase
+- Project `matapp`, ref `vwokfvhlujzcyfztfphp`, region eu-central-1 (Frankfurt), org "Visky Tamas Org".
+  The org also has `TzTravel` (another app) – never touch it.
+- Supabase MCP server configured in `.mcp.json` (project scope).
+- Migrations live in `supabase/migrations/`; apply via MCP `apply_migration`, then regenerate `src/lib/database.types.ts`.
+- Auth = **username + password**. Auth email is synthetic `<username>@matapp.tzkvar.site` (`src/lib/username.ts`);
+  "Confirm email" must be OFF in Supabase Auth settings. Username is immutable.
+- `profiles`: username, display_name, avatar (emoji), recovery_email (optional parent email), total_points.
+  RLS: own row only; clients may update only display_name/avatar/recovery_email (column grants). Points are server-only.
+- Auth code: `src/auth/` (AuthProvider + useAuth), `RequireAuth` route guard, Login/Signup/Profile pages.
+- TODO: password reset via recovery_email (needs custom SMTP + Edge Function – Supabase's built-in mailer
+  only sends to team members and can't target the synthetic address).
 
 ## Later features (planned)
 - Quizzes: 4-option multiple choice; difficulty selection (proposed: operation type + level easy/medium/hard).

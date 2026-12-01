@@ -1,6 +1,43 @@
-import { Link, Outlet } from 'react-router'
+import { Link, Outlet, useNavigate } from 'react-router'
+import { useAuth } from '../auth/authContext'
 
 const YEAR = new Date().getFullYear()
+
+function AuthLinks() {
+  const { loading, session, profile, signOut } = useAuth()
+  const navigate = useNavigate()
+
+  if (loading) return null
+  if (!session) {
+    return (
+      <div className="flex items-center gap-4 font-bold">
+        <Link to="/login" className="text-brand-600">
+          Log in
+        </Link>
+        <Link to="/signup" className="rounded-full bg-sun-400 px-4 py-1.5 text-slate-900 shadow">
+          Sign up
+        </Link>
+      </div>
+    )
+  }
+  return (
+    <div className="flex items-center gap-4 font-bold">
+      <Link to="/profile" className="text-brand-600">
+        {profile?.avatar ?? '🙂'} {profile?.display_name ?? 'Profile'}
+      </Link>
+      <button
+        type="button"
+        className="text-slate-500"
+        onClick={async () => {
+          await signOut()
+          navigate('/')
+        }}
+      >
+        Log out
+      </button>
+    </div>
+  )
+}
 
 export default function Layout() {
   return (
@@ -10,7 +47,7 @@ export default function Layout() {
           <Link to="/" className="text-2xl font-extrabold text-brand-600">
             🧮 Matapp
           </Link>
-          {/* Auth links (Login / Profile) will go here */}
+          <AuthLinks />
         </nav>
       </header>
 
