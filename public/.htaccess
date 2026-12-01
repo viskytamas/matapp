@@ -1,11 +1,11 @@
 # SPA fallback: serve index.html for any route that is not a real file/folder
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /
+  RewriteBase /matapp/
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteRule . /matapp/index.html [L]
 </IfModule>
 
 # Never cache index.html; cache hashed assets for a long time

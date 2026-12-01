@@ -29,8 +29,11 @@ Required GitHub repository secrets:
 | `FTP_SERVER` | `ftp.yourdomain.com` or the server IP from hPanel |
 | `FTP_USERNAME` | FTP account user from hPanel |
 | `FTP_PASSWORD` | FTP account password |
-| `FTP_SERVER_DIR` | `/public_html/` (must end with `/`) |
+| `FTP_SERVER_DIR` | `/public_html/matapp/` (must end with `/`) |
 | `VITE_SUPABASE_URL` | added in the Supabase step |
 | `VITE_SUPABASE_ANON_KEY` | added in the Supabase step |
 
-`public/.htaccess` makes client-side routes (e.g. `/profile`) work on page refresh.
+The app is served from a subfolder: **https://tzkvar.site/matapp/**. The subpath is set in three places — keep them in sync if it ever changes:
+`vite.config.ts` (`base`), `public/.htaccess` (`RewriteBase` + fallback rule). The router picks it up automatically via `import.meta.env.BASE_URL`.
+
+`public/.htaccess` makes client-side routes (e.g. `/matapp/profile`) work on page refresh.
